@@ -412,11 +412,6 @@
 
         <div class="issue" data-number="218"></div>
         <div class="issue" data-number="219"></div>
-        <div class="issue" data-number="220"></div>
-        <div class="issue" data-number="221"></div>
-        <div class="issue" data-number="222"></div>
-        <div class="issue" data-number="223"></div>
-        <div class="issue" data-number="224"></div>
         <div class="issue" data-number="239"></div>
 
         <p><a>At risk</a> features may be removed before advancement to Proposed Recommendation.</p>
@@ -667,14 +662,6 @@
           data-include="examples/intro-script-with-speak.xml"
           data-include-format="text">
         </pre>
-        <p>It is also possible to embed the audio directly,
-          so that a single document contains the <a>script</a> and
-          recorded audio together:
-        </p>
-        <pre class="example"
-          data-include="examples/intro-script-with-embedded-audio.xml"
-          data-include-format="text">
-        </pre>
 
         <h4>Dubbing Examples</h4>
         <p>From the basic structure of <a href="#example-1"></a>,
@@ -780,7 +767,7 @@
           (Informative) Class diagram showing main entities in the DAPT data model.
       </figcaption>
     </figure>
-    <p class="issue" data-number="116"></p>
+
     <section>
       <h3>DAPT Script</h3>
         <p>A <dfn>DAPT Script</dfn> is a <a>transcript</a> or <a>script</a>
@@ -1840,9 +1827,7 @@ daptm:descType : string
             It has the following properties:
           </p>
           <ul>
-            <li>One or more alternative <dfn data-lt="Source|Sources">Sources</dfn>, each of which is either
-              1) a link to an external audio resource
-              or 2) an embedded audio recording;</li>
+            <li>One or more alternative <dfn data-lt="Source|Sources">Sources</dfn>, each of which is a link to an external audio resource;</li>
             <li>For each <a>Source</a>, one mandatory <dfn>Type</dfn>
               that specifies the type ([[MIME-TYPES]]) of the audio resource,
               for example <code>audio/basic</code>;</li>
@@ -1909,7 +1894,7 @@ daptm:descType : string
             <li>The <code>clipBegin</code> and <code>clipEnd</code> attributes
               represent respectively the <a>In Time</a> and <a>Out Time</a> properties,
               as illustrated by <a href="#example-5"></a>;</li>
-            <li>For each <a>Source</a>, if it is a link to an external audio resource,
+            <li>For each <a>Source</a>,
               the <a>Source</a> and <a>Type</a> properties are represented by exactly one of:
               <ol>
                 <li>A <code>src</code> attribute that is not a fragment identifier,
@@ -1939,78 +1924,8 @@ daptm:descType : string
               <p class="issue" data-number="218"></p>
               <p class="issue" data-number="219"></p>
             </li>
-            <li>For each <a>Source</a>, if it is an embedded audio resource,
-              the <a>Source</a> and <a>Type</a> properties are represented together by exactly one of:
-              <ol>
-                <li>A <code>src</code> attribute that is a fragment identifier
-                  that references 
-                  an <a data-cite="TTML2#embedded-content-vocabulary-audio"><code>&lt;audio&gt;</code></a> element,
-                  where the referenced element is a
-                  child of <code>/tt/head/resources</code>
-                  and specifies a <code>type</code> attribute
-                  and the <code>xml:id</code> attribute used to reference it;
-                  <p>This mechanism cannot be used if there is more than one <a>Source</a>.</p>
-                  <pre class="example"
-                    data-include="examples/audio-single-embedded-referenced-source.xml"
-                    data-include-format="text">
-                  </pre>
-                </li>
-                <li>A <a data-cite="TTML2#embedded-content-vocabulary-source"><code>&lt;source&gt;</code></a> child element with a
-                  <code>src</code> attribute that is a fragment identifier
-                  that references
-                  a <a data-cite="TTML2#embedded-content-vocabulary-data"><code>&lt;data&gt;</code></a> element,
-                  where the referenced element is a
-                  child of <code>/tt/head/resources</code>
-                  and specifies a <code>type</code> attribute
-                  and the <code>xml:id</code> attribute used to reference it;
-                  <pre class="example"
-                    data-include="examples/audio-multiple-embedded-referenced-source.xml"
-                    data-include-format="text">
-                  </pre>
-                </li>
-                <li>A <a data-cite="TTML2#embedded-content-vocabulary-source"><code>&lt;source&gt;</code></a> child element with a
-                  <a data-cite="TTML2#embedded-content-vocabulary-data"><code>&lt;data&gt;</code></a> element child
-                  that specifies a <code>type</code> attribute and contains the audio recording data.
-                  <pre class="example"
-                    data-include="examples/audio-single-embedded-inline-source.xml"
-                    data-include-format="text">
-                  </pre>
-                </li>
-              </ol>
+            <li>
               <p>In each of the cases above the <code>type</code> attribute represents the <a>Type</a> property.</p>
-              <p>A <code>src</code> attribute that is a fragment identifier is a pointer
-                to an audio resource that is embedded within the <a>DAPT Script</a></p>
-              <p>If <code>&lt;data&gt;</code> elements are defined, each one MUST contain
-                either <code>#PCDATA</code> or
-                <a data-cite="TTML2#embedded-content-vocabulary-chunk"><code>&lt;chunk&gt;</code></a> child elements
-                and MUST NOT contain any <code>&lt;source&gt;</code> child elements.</p>
-              <p><code>&lt;data&gt;</code> and <code>&lt;source&gt;</code> elements MAY contain a <code>format</code> attribute
-                whose value implementations MAY use in addition to the <code>type</code> attribute value
-                when selecting an appropriate audio resource.
-              </p>
-              <p class="ednote">Do we need all 3 mechanisms here?
-                Do we need any?
-                There may be a use case for embedding audio data,
-                since it makes the single document a portable (though large)
-                entity that can be exchanged and transferred with no concern for missing resources,
-                and no need for e.g. manifest files.
-                If we do not need to support referenced embedded audio then only the last option is needed,
-                and is probably the simplest to implement.
-                One case for referenced embedded audio is that it more easily allows reuse of the
-                same audio in different document locations, though that seems like an unlikely
-                requirement in this use case. Another is that it means that all embedded audio is in
-                an easily located part of the document in <code>tt/head/resources</code>, which
-                potentially could carry an implementation benefit?
-                Consider marking the embedded data features as "at risk"?</p>
-              <p class="issue" data-number="114"></p>
-              <p class="issue" data-number="115"></p>
-              <p class="issue" data-number="220"></p>
-              <p class="issue" data-number="221"></p>
-              <p class="issue" data-number="222"></p>
-              <p class="issue" data-number="116"></p>
-              <p class="issue" data-number="117"></p>
-              <p class="issue" data-number="223"></p>
-              <p class="issue" data-number="224"></p>
             </li>
             <li><a>Mixing Instructions</a> MAY be applied as specified in their
               <a href="#mixing-instruction-ttml">TTML representation</a>;</li>
@@ -3558,7 +3473,7 @@ daptm:descType : string
           </tr>
           <tr>
             <td><dfn data-cite="TTML2#feature-chunk"><code>#chunk</code></dfn></td>
-            <td><span class="permitted label">permitted</span></td>
+            <td><span class="prohibited label">prohibited</span></td>
             <td></td>
           </tr>
           <tr>
@@ -3604,7 +3519,7 @@ daptm:descType : string
           </tr>
           <tr>
             <td><dfn data-cite="TTML2#feature-data"><code>#data</code></dfn></td>
-            <td><span class="permitted label">permitted</span></td>
+            <td><span class="prohibited label">prohibited</span></td>
             <td></td>
           </tr>
           <tr>
@@ -3634,12 +3549,12 @@ daptm:descType : string
           </tr>
           <tr>
             <td><dfn data-cite="TTML2#feature-embedded-audio"><code>#embedded-audio</code></dfn></td>
-            <td><span class="permitted label">permitted</span></td>
+            <td><span class="prohibited label">prohibited</span></td>
             <td></td>
           </tr>
           <tr>
             <td><dfn data-cite="TTML2#feature-embedded-data"><code>#embedded-data</code></dfn></td>
-            <td><span class="permitted label">permitted</span></td>
+            <td><span class="prohibited label">prohibited</span></td>
             <td></td>
           </tr>
           <tr>
@@ -3998,15 +3913,6 @@ daptm:descType : string
             </td>
           </tr>
           <tr>
-            <td><a href="#extension-source-data"><code>#source-data</code></a></td>
-            <td><span class="prohibited label">prohibited</span></td>
-            <td>
-              This is the profile expression of the prohibition of <code>&lt;source&gt;</code>
-              child elements of <code>&lt;data&gt;</code> elements as specified in
-              <a href="#audio-recording"></a>.
-            </td>
-          </tr>
-          <tr>
             <td><a href="#extension-textLanguageSource"><code>#textLanguageSource</code></a></td>
             <td><span class="permitted label">permitted</span></td>
             <td>
@@ -4257,20 +4163,6 @@ daptm:descType : string
         <p>A <a>transformation processor</a> that writes documents supports
           the <code>#serialization</code> extension if
           it can write a serialized document as defined above.</p>
-      </section>
-
-      <section>
-        <h3 id="extension-source-data">#source-data</h3>
-        <p>A <a>transformation processor</a> supports the <code>#source-data</code> extension if
-          it recognizes and is capable of transforming values of the
-          <a data-cite="TTML2#embedded-content-vocabulary-source">&lt;source&gt;</a> element
-          child of a
-          <a data-cite="TTML2#embedded-content-vocabulary-data">&lt;data&gt;</a> element.</p>
-        <p>A <a>presentation processor</a> supports the <code>#source-data</code> extension if
-          it implements presentation semantic support of the
-          <a data-cite="TTML2#embedded-content-vocabulary-source">&lt;source&gt;</a> element
-          child of a
-          <a data-cite="TTML2#embedded-content-vocabulary-data">&lt;data&gt;</a> element.</p>
       </section>
 
       <section>

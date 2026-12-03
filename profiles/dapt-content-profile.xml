@@ -18,15 +18,11 @@
     <feature value="optional">#audio-speech</feature>
     <feature value="optional">#bidi</feature>
     <feature value="optional" extends="#bidi">#bidi-version-2</feature>
-    <feature value="optional">#chunk</feature>
     <feature value="optional">#content</feature>
     <feature value="optional">#contentProfiles</feature>
     <feature value="optional">#contentProfiles-combined</feature>
     <feature value="optional">#core</feature>
-    <feature value="optional">#data</feature>
     <feature value="optional">#direction</feature>
-    <feature value="optional">#embedded-audio</feature>
-    <feature value="optional">#embedded-data</feature>
     <feature value="optional">#frameRate</feature>
     <feature value="optional">#frameRateMultiplier</feature>
     <feature value="optional">#gain</feature>
@@ -66,14 +62,18 @@
     <feature value="optional">#xlink</feature>
     <!-- prohibited feature support -->
     <feature value="prohibited">#animation-out-of-line</feature>
+    <feature value="prohibited">#chunk</feature>
     <feature value="prohibited">#clockMode</feature>
     <feature value="prohibited">#clockMode-gps</feature>
     <feature value="prohibited">#clockMode-local</feature>
     <feature value="prohibited">#clockMode-utc</feature>
+    <feature value="prohibited">#data</feature>
     <feature value="prohibited">#dropMode</feature>
     <feature value="prohibited">#dropMode-dropNTSC</feature>
     <feature value="prohibited">#dropMode-dropPAL</feature>
     <feature value="prohibited">#dropMode-nonDrop</feature>
+    <feature value="prohibited">#embedded-audio</feature>
+    <feature value="prohibited">#embedded-data</feature>
     <feature value="prohibited">#markerMode</feature>
     <feature value="prohibited">#markerMode-continuous</feature>
     <feature value="prohibited">#markerMode-discontinuous</feature>
@@ -101,7 +101,6 @@
     <extension value="optional">#textLanguageSource</extension>
     <!-- prohibited extension support -->
     <extension value="prohibited">#profile-root</extension>
-    <extension value="prohibited">#source-data</extension>
     <extension value="prohibited">#xmlLang-audio-nonMatching</extension>
 </extensions>
 </profile>
