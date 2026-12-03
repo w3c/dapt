@@ -15,14 +15,10 @@
     <feature value="required">#audio-speech</feature>
     <feature value="required">#bidi</feature>
     <feature value="required" extends="#bidi">#bidi-version-2</feature>
-    <feature value="required">#chunk</feature>
     <feature value="required">#content</feature>
     <feature value="required">#contentProfiles</feature>
     <feature value="required">#core</feature>
-    <feature value="required">#data</feature>
     <feature value="required">#direction</feature>
-    <feature value="required">#embedded-audio</feature>
-    <feature value="required">#embedded-data</feature>
     <feature value="required">#frameRate</feature>
     <feature value="required">#frameRateMultiplier</feature>
     <feature value="required">#gain</feature>
@@ -60,15 +56,19 @@
     <feature value="required">#xlink</feature>
     <!-- optional (voluntary) feature support -->
     <feature value="optional">#animation-out-of-line</feature>
+    <feature value="optional">#chunk</feature>
     <feature value="optional">#clockMode</feature>
     <feature value="optional">#clockMode-gps</feature>
     <feature value="optional">#clockMode-local</feature>
     <feature value="optional">#clockMode-utc</feature>
     <feature value="optional">#contentProfiles-combined</feature>
+    <feature value="optional">#data</feature>
     <feature value="optional">#dropMode</feature>
     <feature value="optional">#dropMode-dropNTSC</feature>
     <feature value="optional">#dropMode-dropPAL</feature>
     <feature value="optional">#dropMode-nonDrop</feature>
+    <feature value="optional">#embedded-audio</feature>
+    <feature value="optional">#embedded-data</feature>
     <feature value="optional">#markerMode</feature>
     <feature value="optional">#markerMode-continuous</feature>
     <feature value="optional">#markerMode-discontinuous</feature>
@@ -99,7 +99,6 @@
     <!-- optional (voluntary) extension support -->
     <extension value="optional">#profile-root</extension>
     <extension value="optional">#scriptEventMapping</extension>
-    <extension value="optional">#source-data</extension>
     <extension value="optional">#xmlLang-audio-nonMatching</extension>
 </extensions>
 </profile>
